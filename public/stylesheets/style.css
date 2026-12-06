@@ -1,0 +1,11 @@
+body { font-family: system-ui, Helvetica, Arial, sans-serif; margin: 0 auto; max-width: 960px; padding: 1rem; }
+nav a { margin-right: 1rem; }
+#main_map { height: 420px; border-radius: 8px; margin-bottom: 1.5rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ccc; padding: .5rem; text-align: left; }
+form label { display: block; margin-top: .75rem; }
+form input { padding: .4rem; }
+button { padding: .4rem .8rem; }
+.error { color: #b00020; }
+.nota { color: #555; font-size: .9rem; }
+.sesion { margin-right: 1rem; color: #555; }

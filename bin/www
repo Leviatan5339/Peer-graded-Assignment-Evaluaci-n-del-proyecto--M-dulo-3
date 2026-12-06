@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+
+var app = require('../app');
+var debug = require('debug')('red-bicicletas:server');
+var http = require('http');
+var mongoose = require('mongoose');
+var Bicicleta = require('../models/bicicleta');
+
+var port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+// Base local de MongoDB llamada "red_bicicletas"
+var mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/red_bicicletas';
+
+var server = http.createServer(app);
+server.on('error', onError);
+server.on('listening', onListening);
+
+// Dos bicicletas iniciales cerca del centro del mapa (Merida, Yucatan), solo si la coleccion esta vacia
+async function sembrarBicicletas() {
+  var total = await Bicicleta.countDocuments();
+  if (total === 0) {
+    await Bicicleta.insertMany([
+      { code: 1, color: 'rojo', modelo: 'urbana', ubicacion: [20.9674, -89.5926] },
+      { code: 2, color: 'azul', modelo: 'montana', ubicacion: [20.9731, -89.6012] },
+    ]);
+    console.log('Se agregaron 2 bicicletas iniciales');
+  }
+}
+
+mongoose
+  .connect(mongoUri)
+  .then(sembrarBicicletas)
+  .then(function () {
+    console.log('Conectado a MongoDB: ' + mongoUri);
+    server.listen(port);
+  })
+  .catch(function (err) {
+    console.error('No se pudo conectar a MongoDB (' + mongoUri + '): ' + err.message);
+    console.error('Verifica que el servicio de MongoDB este iniciado.');
+    process.exit(1);
+  });
+
+function normalizePort(val) {
+  var port = parseInt(val, 10);
+  if (isNaN(port)) return val;
+  if (port >= 0) return port;
+  return false;
+}
+
+function onError(error) {
+  if (error.syscall !== 'listen') throw error;
+  var bind = typeof port === 'string' ? 'Pipe ' + port : 'Puerto ' + port;
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requiere permisos elevados');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' ya esta en uso');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+function onListening() {
+  var addr = server.address();
+  var bind = typeof addr === 'string' ? 'pipe ' + addr : 'puerto ' + addr.port;
+  debug('Escuchando en ' + bind);
+  console.log('Servidor escuchando en http://localhost:' + addr.port);
+}

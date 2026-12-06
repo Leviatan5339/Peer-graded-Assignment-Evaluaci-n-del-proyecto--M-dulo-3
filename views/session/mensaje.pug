@@ -1,0 +1,11 @@
+extends ../layout
+
+block content
+  h1= titulo
+  p= mensaje
+  if vista
+    p.nota
+      | Modo de pruebas: el email no llega a una bandeja real, puedes verlo aquí: 
+      a(href=vista, target='_blank') ver email
+  p
+    a(href='/login') Ir al login

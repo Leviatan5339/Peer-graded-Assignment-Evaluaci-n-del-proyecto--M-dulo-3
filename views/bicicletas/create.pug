@@ -1,0 +1,17 @@
+extends ../layout
+
+block content
+  h1 Agregar bicicleta
+  form(action='/bicicletas/create', method='post')
+    label(for='code') Code
+    input#code(type='number', name='code', required)
+    label(for='color') Color
+    input#color(type='text', name='color', required)
+    label(for='modelo') Modelo
+    input#modelo(type='text', name='modelo', required)
+    label(for='lat') Latitud
+    input#lat(type='number', step='any', name='lat', value='20.9674', required)
+    label(for='lng') Longitud
+    input#lng(type='number', step='any', name='lng', value='-89.5926', required)
+    button(type='submit') Guardar
+  a(href='/bicicletas') Volver

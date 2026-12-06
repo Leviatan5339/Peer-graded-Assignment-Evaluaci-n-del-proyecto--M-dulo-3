@@ -1,0 +1,20 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title Red de bicicletas
+    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel='stylesheet', href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css')
+  body
+    nav
+      a(href='/') Inicio
+      a(href='/bicicletas') Bicicletas
+      if usuarioActual
+        a(href='/usuarios') Usuarios
+        span.sesion #{usuarioActual.nombre} (#{usuarioActual.email})
+        a(href='/logout') Cerrar sesión
+      else
+        a(href='/login') Iniciar sesión
+        a(href='/usuarios/create') Registrarse
+    block content

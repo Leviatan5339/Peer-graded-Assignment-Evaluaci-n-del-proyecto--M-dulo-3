@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h1 Iniciar sesión
+  if info
+    p.error= info.message
+  form(action='/login', method='post')
+    label(for='email') Email
+    input#email(type='email', name='email', value=email, required)
+    label(for='password') Password
+    input#password(type='password', name='password', required)
+    button(type='submit') Entrar
+  p
+    a(href='/forgotPassword') ¿Olvidaste tu password?
+    |  · 
+    a(href='/usuarios/create') Crear cuenta

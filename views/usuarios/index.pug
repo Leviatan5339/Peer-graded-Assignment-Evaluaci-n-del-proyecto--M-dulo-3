@@ -1,0 +1,24 @@
+extends ../layout
+
+block content
+  h1 Usuarios
+  table
+    thead
+      tr
+        th Nombre
+        th Email
+        th Verificado
+        th
+        th
+    tbody
+      each u in usuarios
+        tr
+          td= u.nombre
+          td= u.email
+          td= u.verificado ? 'Sí' : 'No'
+          td
+            a(href='/usuarios/' + u.id + '/update') Editar
+          td
+            form(action='/usuarios/delete', method='post')
+              input(type='hidden', name='id', value=u.id)
+              button(type='submit') Eliminar

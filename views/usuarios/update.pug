@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h1 Editar usuario
+  if errors && Object.keys(errors).length
+    ul.error
+      each err in Object.values(errors)
+        li= err.message
+  form(action='/usuarios/' + usuario.id + '/update', method='post')
+    label(for='nombre') Nombre
+    input#nombre(type='text', name='nombre', value=usuario.nombre, required)
+    label(for='email') Email
+    input#email(type='email', value=usuario.email, readonly)
+    button(type='submit') Guardar cambios
+  p
+    a(href='/usuarios') Volver
